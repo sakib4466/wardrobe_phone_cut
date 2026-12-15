@@ -1,0 +1,25 @@
+group 'app.wardrobe.phone_cut'
+version '1.1.0'
+
+rootProject.allprojects {
+  repositories {
+    google()
+    mavenCentral()
+  }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+  namespace 'app.wardrobe.phone_cut'
+  compileSdk 36
+  defaultConfig { minSdk 24 }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+dependencies {
+  implementation 'com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1'
+}
