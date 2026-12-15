@@ -1,6 +1,6 @@
 name: wardrobe_phone_cut
-description: On-phone clothing outline (8-bit grey mask) for the Wardrobe app. iOS only.
-version: 1.0.0
+description: On-phone clothing outline (8-bit grey mask) for the Wardrobe app. iOS and Android.
+version: 1.1.0
 publish_to: none
 
 environment:
@@ -11,10 +11,13 @@ dependencies:
   flutter:
     sdk: flutter
 
-# iOS only: no android or web entry, so other builds get nothing and the
-# app's MethodChannel call answers MissingPluginException (no mask).
+# iOS and Android. No web entry: there the app's MethodChannel call answers
+# MissingPluginException (no mask).
 flutter:
   plugin:
     platforms:
+      android:
+        package: app.wardrobe.phone_cut
+        pluginClass: WardrobePhoneCutPlugin
       ios:
         pluginClass: WardrobePhoneCutPlugin
